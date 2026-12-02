@@ -28,8 +28,8 @@ O projeto possui uma estrutura modular para integrar diferentes provedores sem p
 |---|---|
 | Ollama | Implementado e funcionando |
 | OpenRouter | Implementado e testado |
-| Cloudflare Workers AI | Integracao adicionada, em testes |
-| Groq | Integracao adicionada, em testes |
+| Cloudflare Workers AI | Integracao adicionada e testada |
+| Groq | Integracao adicionada e testada |
 
 Cada usuario pode configurar suas proprias credenciais e escolher o provedor e o modelo que deseja utilizar.
 
