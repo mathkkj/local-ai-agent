@@ -4,15 +4,24 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node src/index.js"
+    "test": "node --test --test-concurrency=1",
+    "start": "node src/index.js",
+    "avaliar": "node scripts/avaliar_extratores.js",
+    "testar-llm": "node scripts/testar_ollama.js",
+    "testar-gerenciador": "node scripts/testar_gerenciador.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@ai-sdk/google": "^4.0.130",
+    "@ai-sdk/openai": "^4.0.127",
+    "@ai-sdk/openai-compatible": "^3.0.98",
+    "ai": "^7.0.187",
+    "better-sqlite3": "^13.2.0",
     "dotenv": "^18.0.10",
-    "pg": "^8.23.1"
+    "pg": "^8.23.1",
+    "undici": "^8.14.0"
   }
 }
