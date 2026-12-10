@@ -1,20 +1,17 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const readline = require("node:readline");
+const {
+    carregarChaves,
+    salvarChaves
+} = require("./src/llm/chaves");
 
 const caminhoEnv = path.join(__dirname, ".env");
-const caminhoCredenciais = path.join(__dirname, "config.local.js");
-
 require("dotenv").config({
     path: caminhoEnv
 });
 
-// carrega as credenciais configuradas no codigo
-let credenciaisManuais = {};
-
-if (fs.existsSync(caminhoCredenciais)) {
-    credenciaisManuais = require(caminhoCredenciais) || {};
-}
+const credenciaisManuais = carregarChaves();
 
 function criarInterface() {
     return readline.createInterface({
@@ -134,15 +131,6 @@ async function perguntarObrigatorio(mensagem) {
 
 // pergunta uma chave ou utiliza a configurada no codigo
 async function obterChave(mensagem, variavelEnv) {
-    const manual = String(
-        credenciaisManuais[variavelEnv] || ""
-    ).trim();
-
-    // utiliza a chave configurada no arquivo local
-    if (manual) {
-        return manual;
-    }
-
     const atual = process.env[variavelEnv] || "";
 
     const aviso = atual
@@ -262,21 +250,15 @@ async function configurarCredenciais(provedor) {
     }
 
     if (provedor.id === "cloudflare") {
-        const accountManual = String(
-            credenciaisManuais.CLOUDFLARE_ACCOUNT_ID || ""
-        ).trim();
-
         const accountAtual =
-            process.env.CLOUDFLARE_ACCOUNT_ID || "";
+            process.env.CLOUDFLARE_ACCOUNT_ID ||
+            credenciaisManuais.CLOUDFLARE_ACCOUNT_ID ||
+            "";
 
-        let accountId = accountManual;
-
-        if (!accountId) {
-            accountId = await perguntar(
-                "Cloudflare Account ID (Enter para manter)",
-                accountAtual
-            );
-        }
+        let accountId = await perguntar(
+            "Cloudflare Account ID (Enter para manter)",
+            accountAtual
+        );
 
         if (!accountId) {
             accountId = await perguntarObrigatorio(
@@ -373,9 +355,9 @@ async function iniciarConfiguracao() {
 
     const modelo = await escolherModelo(provedor);
 
-    const atualizacoes = {
-        ...credenciais,
+    salvarChaves(credenciais);
 
+    const atualizacoes = {
         LLM_PROVIDER: provedor.id,
 
         [provedor.modeloEnv]: modelo
@@ -389,7 +371,8 @@ async function iniciarConfiguracao() {
 
     console.log(`Provedor: ${provedor.nome}`);
     console.log(`Modelo: ${modelo}`);
-    console.log("Arquivo .env atualizado.");
+    console.log("Arquivo .env atualizado com provedor e modelo.");
+    console.log("Arquivo chaves.json atualizado com as credenciais.");
 
     console.log("\nExecute npm start para iniciar o agente.");
 }

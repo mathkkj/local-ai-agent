@@ -13,6 +13,8 @@ const {
     obterConfiguracaoLLM
 } = require("./llm/configuracao");
 
+const { prepararOllama } = require("./llm/ollama-inicializador");
+
 const {
     criarProcessadorMemorias
 } = require("./database/agent/processador_memorias");
@@ -286,6 +288,17 @@ async function conversar(entrada) {
 // inicializa o agente
 async function iniciar() {
     try {
+        const modeloOllama = process.env.OLLAMA_MODEL || "qwen3.5:4b";
+        const modelosOllama = new Set([modeloOllama]);
+
+        if (configuracaoLLM.provedor === "ollama") {
+            modelosOllama.add(configuracaoLLM.modelo);
+        }
+
+        for (const modelo of modelosOllama) {
+            await prepararOllama(modelo);
+        }
+
         // carrega as memorias
         await atualizarListaMemorias();
 

@@ -66,7 +66,7 @@ npm install
 
 ## Configuracao
 
-O agente utiliza um arquivo `.env` para armazenar as configuracoes do provedor escolhido.
+O agente guarda a escolha do provedor e os IDs dos modelos no arquivo `.env`. As chaves de API ficam separadas em `chaves.json`, criado automaticamente na primeira inicializacao. Esse arquivo e local, esta no `.gitignore` e nao deve ser enviado ao GitHub.
 
 Para facilitar essa etapa, existe um configurador interativo:
 
@@ -74,11 +74,9 @@ Para facilitar essa etapa, existe um configurador interativo:
 node configurar-ia.js
 ```
 
-Nele, voce pode escolher o provedor, informar suas credenciais e selecionar o modelo.
+Nele, voce pode escolher o provedor, informar suas credenciais e selecionar o modelo. As credenciais informadas sao gravadas em `chaves.json`; os modelos e o provedor continuam no `.env`.
 
-Tambem existe a possibilidade de preencher as credenciais diretamente no arquivo `config.local.js`.
-
-Cada usuario deve utilizar suas proprias chaves de API. Esses arquivos nao devem ser enviados ao GitHub.
+O arquivo `chaves.exemplo.json` mostra os campos disponiveis. Cada clone ou fork cria seu proprio `chaves.json` local na primeira execucao do aplicativo ou do configurador. Cada pessoa deve usar suas proprias chaves e nunca enviar esse arquivo ao GitHub.
 
 ## Como executar
 
@@ -87,6 +85,8 @@ Depois de instalar as dependencias e configurar o provedor:
 ```bash
 npm start
 ```
+
+Na inicializacao, o aplicativo garante que o Ollama esteja disponivel e baixa o modelo local usado pelo sistema de memoria (`OLLAMA_MODEL`, por padrao `qwen3.5:4b`). Se o provedor principal tambem for Ollama, baixa o modelo principal selecionado. No Windows, se o Ollama nao estiver instalado, baixa o instalador oficial, valida a assinatura digital e instala para o usuario atual. O instalador requer alguns GB e os modelos tambem podem ocupar varios GB; o programa mostra o progresso no terminal.
 
 Para consultar os comandos disponiveis dentro do agente:
 

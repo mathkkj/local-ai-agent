@@ -1,4 +1,5 @@
 require("dotenv").config();
+require("./chaves").carregarChaves();
 
 // retorna as configuracoes do modelo
 function obterConfiguracaoLLM(opcoes = {}) {

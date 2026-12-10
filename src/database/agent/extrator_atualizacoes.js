@@ -1,5 +1,7 @@
 
-const modelo = "qwen3.5:4b";
+require("dotenv").config();
+
+const modelo = process.env.OLLAMA_MODEL || "qwen3.5:4b";
 
 const esquemaAtualizacoes = {
     type: "object",
