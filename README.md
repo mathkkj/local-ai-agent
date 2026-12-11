@@ -30,6 +30,11 @@ O projeto possui uma estrutura modular para integrar diferentes provedores sem p
 | OpenRouter | Implementado e testado |
 | Cloudflare Workers AI | Integracao adicionada e testada |
 | Groq | Integracao adicionada e testada |
+| [NVIDIA Nemotron 3.5 Super VL](https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b) | Integrado pela API da NVIDIA |
+| OpenAI | Suporte nao confirmado |
+| DeepSeek | Integracao no codigo; chamada real nao confirmada |
+
+OpenAI e DeepSeek ainda nao foram validados com chamadas reais. No momento, nao tenho tokens com saldo para testar essas APIs, entao nao sei confirmar se funcionam corretamente pelo agente.
 
 Cada usuario pode configurar suas proprias credenciais e escolher o provedor e o modelo que deseja utilizar.
 
@@ -74,7 +79,7 @@ Para facilitar essa etapa, existe um configurador interativo:
 node configurar-ia.js
 ```
 
-Nele, voce pode escolher o provedor, informar suas credenciais e selecionar o modelo. As credenciais informadas sao gravadas em `chaves.json`; os modelos e o provedor continuam no `.env`.
+Nele, voce pode escolher o provedor, informar suas credenciais e selecionar o modelo. As credenciais informadas sao gravadas em `chaves.json`; os modelos e o provedor continuam no `.env`. O [NVIDIA Nemotron 3.5 Super VL](https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b) usa `nvidia/nemotron-3.5-super-vl-120b-a12b` como modelo padrao, e DeepSeek usa `deepseek-v4-pro`; ambos aceitam outro ID de modelo no configurador. Se escolher uma API paga, as chamadas de memoria, atualizacao e relacionamento tambem consomem o saldo dessa API.
 
 O arquivo `chaves.exemplo.json` mostra os campos disponiveis. Cada clone ou fork cria seu proprio `chaves.json` local na primeira execucao do aplicativo ou do configurador. Cada pessoa deve usar suas proprias chaves e nunca enviar esse arquivo ao GitHub.
 
@@ -86,7 +91,7 @@ Depois de instalar as dependencias e configurar o provedor:
 npm start
 ```
 
-Na inicializacao, o aplicativo garante que o Ollama esteja disponivel e baixa o modelo local usado pelo sistema de memoria (`OLLAMA_MODEL`, por padrao `qwen3.5:4b`). Se o provedor principal tambem for Ollama, baixa o modelo principal selecionado. No Windows, se o Ollama nao estiver instalado, baixa o instalador oficial, valida a assinatura digital e instala para o usuario atual. O instalador requer alguns GB e os modelos tambem podem ocupar varios GB; o programa mostra o progresso no terminal.
+Na inicializacao, o aplicativo prepara o provedor selecionado. Se for Ollama, garante que ele esteja disponivel e baixa o modelo escolhido. As analises de memorias, atualizacoes e relacionamentos usam esse mesmo provedor e modelo; nao ha mais um modelo Ollama separado para memoria. No Windows, quando Ollama e o provedor selecionado e nao esta instalado, o aplicativo baixa o instalador oficial, valida a assinatura digital e instala para o usuario atual.
 
 Para consultar os comandos disponiveis dentro do agente:
 

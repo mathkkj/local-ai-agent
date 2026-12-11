@@ -9,6 +9,8 @@ const chavesPermitidas = [
     "CLOUDFLARE_ACCOUNT_ID",
     "CLOUDFLARE_API_TOKEN",
     "GROQ_API_KEY",
+    "NVIDIA_API_KEY",
+    "DEEPSEEK_API_KEY",
     "OPENAI_API_KEY"
 ];
 

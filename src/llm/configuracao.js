@@ -19,6 +19,12 @@ function obterConfiguracaoLLM(opcoes = {}) {
     } else if (provedor === "groq") {
         modelo = process.env.GROQ_MODEL ||
             "openai/gpt-oss-120b";
+    } else if (provedor === "nvidia") {
+        modelo = process.env.NVIDIA_MODEL ||
+            "nvidia/nemotron-3.5-super-vl-120b-a12b";
+    } else if (provedor === "deepseek") {
+        modelo = process.env.DEEPSEEK_MODEL ||
+            "deepseek-v4-pro";
     } else if (provedor === "ollama") {
         modelo = process.env.OLLAMA_MODEL ||
             process.env.LLM_MODEL ||

@@ -18,6 +18,14 @@ const {
     obterModeloGroq
 } = require("./providers/groq");
 
+const {
+    obterModeloNvidia
+} = require("./providers/nvidia");
+
+const {
+    obterModeloDeepSeek
+} = require("./providers/deepseek");
+
 // carrega o sdk uma unica vez
 let sdkPromise = null;
 
@@ -47,6 +55,14 @@ async function obterModeloLLM(opcoes = {}) {
 
     if (configuracao.provedor === "groq") {
         return obterModeloGroq(configuracao.modelo);
+    }
+
+    if (configuracao.provedor === "nvidia") {
+        return obterModeloNvidia(configuracao.modelo);
+    }
+
+    if (configuracao.provedor === "deepseek") {
+        return obterModeloDeepSeek(configuracao.modelo);
     }
 
     throw new Error(

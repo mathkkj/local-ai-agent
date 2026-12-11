@@ -288,8 +288,7 @@ async function conversar(entrada) {
 // inicializa o agente
 async function iniciar() {
     try {
-        const modeloOllama = process.env.OLLAMA_MODEL || "qwen3.5:4b";
-        const modelosOllama = new Set([modeloOllama]);
+        const modelosOllama = new Set();
 
         if (configuracaoLLM.provedor === "ollama") {
             modelosOllama.add(configuracaoLLM.modelo);

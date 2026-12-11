@@ -7,5 +7,11 @@ module.exports = {
     CLOUDFLARE_API_TOKEN: "",
 
     // groq
-    GROQ_API_KEY: ""
+    GROQ_API_KEY: "",
+
+    // nvidia
+    NVIDIA_API_KEY: "",
+
+    // deepseek
+    DEEPSEEK_API_KEY: ""
 };

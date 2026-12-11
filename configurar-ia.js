@@ -177,6 +177,18 @@ const provedores = [
         nome: "Groq",
         modeloEnv: "GROQ_MODEL",
         modeloPadrao: "openai/gpt-oss-120b"
+    },
+    {
+        id: "nvidia",
+        nome: "NVIDIA Nemotron 3.5 Super VL",
+        modeloEnv: "NVIDIA_MODEL",
+        modeloPadrao: "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    },
+    {
+        id: "deepseek",
+        nome: "DeepSeek",
+        modeloEnv: "DEEPSEEK_MODEL",
+        modeloPadrao: "deepseek-v4-pro"
     }
 ];
 
@@ -280,6 +292,22 @@ async function configurarCredenciais(provedor) {
             await obterChave(
                 "Chave da API Groq",
                 "GROQ_API_KEY"
+            );
+    }
+
+    if (provedor.id === "nvidia") {
+        configuracao.NVIDIA_API_KEY =
+            await obterChave(
+                "Chave da API NVIDIA",
+                "NVIDIA_API_KEY"
+            );
+    }
+
+    if (provedor.id === "deepseek") {
+        configuracao.DEEPSEEK_API_KEY =
+            await obterChave(
+                "Chave da API DeepSeek",
+                "DEEPSEEK_API_KEY"
             );
     }
 
