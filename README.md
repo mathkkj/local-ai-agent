@@ -54,7 +54,7 @@ E necessario ter o Node.js e o npm instalados.
 Clone o repositorio:
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/mathkkj/local-ai-agent.git
 ```
 
 Entre na pasta do projeto:
